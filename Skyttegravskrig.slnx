@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Logic/">
+    <Project Path="Logic/DetNyeLand.Logic.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/DetNyeLand.Tests.csproj" />
+  </Folder>
+  <Project Path="Skyttegravskrig.csproj" />
+</Solution>

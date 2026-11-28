@@ -1,0 +1,14 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <!-- Godot-delen: visning, input, UI og Resource-klasser. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>DetNyeLand</RootNamespace>
+    <Nullable>enable</Nullable>
+    <!-- Logic/ og Tests/ er egne C#-projekter og bygges ikke med her. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Logic/**;Tests/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="Logic/DetNyeLand.Logic.csproj" />
+  </ItemGroup>
+</Project>

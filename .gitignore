@@ -1,0 +1,7 @@
+# Godot laver selv disse
+.godot/
+/android/
+
+# .NET build-output fra Logic/ og Tests/
+bin/
+obj/
