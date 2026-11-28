@@ -13,6 +13,7 @@ public enum ActionType
     Man, Capture, ClearMines, Scout, SetupCannon, ClearNoMansLand
 }
 
-public enum RegionState { Owned, Contested, NoMansLand }
+/// <summary>En regions status. Ingenmandsland giver hverken indkomst eller bemanding.</summary>
+public enum RegionStatus { Owned, Contested, NoMansLand }
 
 public enum Side { Player, Enemy }

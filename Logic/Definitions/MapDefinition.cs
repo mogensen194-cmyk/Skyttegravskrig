@@ -12,8 +12,8 @@ public sealed record RegionDefinition(
     bool IsCapital,
     int FortificationSlots);
 
-/// <summary>Et land og id'erne på dets regioner (laves fra CountryData).</summary>
-public sealed record CountryDefinition(string Id, string DisplayName, IReadOnlyList<string> RegionIds);
+/// <summary>Et land, id'erne på dets regioner og hvem der ejer det ved start (laves fra CountryData).</summary>
+public sealed record CountryDefinition(string Id, string DisplayName, IReadOnlyList<string> RegionIds, Side StartOwner);
 
 /// <summary>En vej mellem to regioner. Den gælder begge veje (laves fra RegionLink).</summary>
 public sealed record RoadDefinition(string RegionA, string RegionB, int DistanceDays);
@@ -31,11 +31,13 @@ public sealed class MapDefinition
     public MapDefinition(
         IReadOnlyList<CountryDefinition> countries,
         IReadOnlyList<RegionDefinition> regions,
-        IReadOnlyList<RoadDefinition> roads)
+        IReadOnlyList<RoadDefinition> roads,
+        IReadOnlyDictionary<Side, string> startRegions)
     {
         Countries = countries;
         Regions = regions;
         Roads = roads;
+        StartRegions = startRegions;
 
         // Dubletter og ukendte id'er stopper ikke opslagene. DefinitionChecks melder dem.
         foreach (var country in countries)
@@ -58,7 +60,11 @@ public sealed class MapDefinition
     public IReadOnlyList<RegionDefinition> Regions { get; }
     public IReadOnlyList<RoadDefinition> Roads { get; }
 
+    /// <summary>Region-id for hver side: her starter sidens enheder.</summary>
+    public IReadOnlyDictionary<Side, string> StartRegions { get; }
+
     public bool HasRegion(string id) => _regions.ContainsKey(id);
+    public bool HasCountry(string id) => _countries.ContainsKey(id);
     public RegionDefinition Region(string id) => _regions[id];
     public CountryDefinition Country(string id) => _countries[id];
 

@@ -5,7 +5,8 @@ namespace DetNyeLand.Tests;
 
 /// <summary>
 /// Et lille, gyldigt testspil i almindelig C#: land A (A1 er hovedstad, A2, A3) og land B (B1, B2)
-/// på én lang vej A1-A2-A3-B1-B2. Tallene er de samme som standardværdierne i GameRules.
+/// på én lang vej A1-A2-A3-B1-B2. Du ejer land A og starter i A1; fjenden ejer land B og starter i B1.
+/// Tallene er de samme som standardværdierne i GameRules.
 /// </summary>
 public static class TestGame
 {
@@ -65,8 +66,8 @@ public static class TestGame
 
     public static List<CountryDefinition> Countries() =>
     [
-        new("a", "Land A", ["a1", "a2", "a3"]),
-        new("b", "Land B", ["b1", "b2"]),
+        new("a", "Land A", ["a1", "a2", "a3"], Side.Player),
+        new("b", "Land B", ["b1", "b2"], Side.Enemy),
     ];
 
     public static List<RegionDefinition> Regions() =>
@@ -86,10 +87,13 @@ public static class TestGame
         new("b1", "b2", 1),
     ];
 
+    public static Dictionary<Side, string> StartRegions() => new() { [Side.Player] = "a1", [Side.Enemy] = "b1" };
+
     public static GameDefinition Create(
         List<CountryDefinition>? countries = null,
         List<RegionDefinition>? regions = null,
-        List<RoadDefinition>? roads = null)
+        List<RoadDefinition>? roads = null,
+        Dictionary<Side, string>? startRegions = null)
         => new(Rules(), Units(), Fortifications(), Terrains(),
-               new MapDefinition(countries ?? Countries(), regions ?? Regions(), roads ?? Roads()));
+               new MapDefinition(countries ?? Countries(), regions ?? Regions(), roads ?? Roads(), startRegions ?? StartRegions()));
 }

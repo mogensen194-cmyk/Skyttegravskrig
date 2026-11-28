@@ -20,6 +20,7 @@ public static class DefinitionChecks
         CheckUnits(game, problems);
         CheckFortifications(game, problems);
         CheckMap(game, problems);
+        CheckStart(game.Map, problems);
         return problems;
     }
 
@@ -128,6 +129,25 @@ public static class DefinitionChecks
                         queue.Enqueue(next);
             foreach (var region in map.Regions.Where(r => !reached.Contains(r.Id)))
                 problems.Add($"{region.DisplayName} kan ikke nås ad veje fra resten af kortet.");
+        }
+    }
+
+    private static void CheckStart(MapDefinition map, List<string> problems)
+    {
+        // Hver side skal eje mindst ét land og starte i en region, den selv ejer
+        foreach (var side in Enum.GetValues<Side>())
+        {
+            if (!map.Countries.Any(c => c.StartOwner == side))
+                problems.Add($"{side} ejer ingen lande ved start.");
+
+            if (!map.StartRegions.TryGetValue(side, out var startId) || !map.HasRegion(startId))
+            {
+                problems.Add($"{side} mangler en startregion, der findes på kortet.");
+                continue;
+            }
+            var start = map.Region(startId);
+            if (!map.HasCountry(start.CountryId) || map.Country(start.CountryId).StartOwner != side)
+                problems.Add($"Startregionen for {side} ({start.DisplayName}) ejes ikke af {side} ved start.");
         }
     }
 

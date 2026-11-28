@@ -79,6 +79,30 @@ public class DefinitionChecksTests
     }
 
     [Fact]
+    public void EachSideNeedsAStartRegion()
+    {
+        var starts = TestGame.StartRegions();
+        starts.Remove(Side.Enemy);
+        Assert.Contains(Problems(TestGame.Create(startRegions: starts)), p => p.Contains(nameof(Side.Enemy)));
+    }
+
+    [Fact]
+    public void StartRegionMustBelongToTheSide()
+    {
+        var starts = TestGame.StartRegions();
+        starts[Side.Player] = "b1";
+        Assert.Contains(Problems(TestGame.Create(startRegions: starts)), p => p.Contains("B1"));
+    }
+
+    [Fact]
+    public void EachSideMustOwnACountryAtStart()
+    {
+        var countries = TestGame.Countries();
+        countries[1] = countries[1] with { StartOwner = Side.Player };
+        Assert.Contains(Problems(TestGame.Create(countries: countries)), p => p.Contains("ingen lande"));
+    }
+
+    [Fact]
     public void RegionIdsMustBeUnique()
     {
         var regions = TestGame.Regions();
