@@ -1,3 +1,4 @@
+using DetNyeLand.Definitions;
 using Godot;
 
 namespace DetNyeLand.Data;
@@ -107,4 +108,31 @@ public partial class GameRules : Resource
     [ExportGroup("Overtagne stillinger")]
     [Export(PropertyHint.Range, "0,1,0.05")]
     public float CapturedFortificationCoverFactor { get; private set; } = 0.5f;
+
+    public RulesDefinition ToDefinition() => new()
+    {
+        ActionsPerDay = ActionsPerDay,
+        BattleMinutesPerDay = BattleMinutesPerDay,
+        SoldierUnitSize = SoldierUnitSize,
+        EngineerUnitSize = EngineerUnitSize,
+        CoinsPerRegion = CoinsPerRegion,
+        IncomeIntervalDays = IncomeIntervalDays,
+        FirstIncomeDay = FirstIncomeDay,
+        ManningSlotsPerRegion = ManningSlotsPerRegion,
+        MenPerManningSlot = MenPerManningSlot,
+        MineStrengthLoss = MineStrengthLoss,
+        MaxReinforcementDistanceDays = MaxReinforcementDistanceDays,
+        FortificationVisibilityRegions = FortificationVisibilityRegions,
+        BattleTimeLimitDays = BattleTimeLimitDays,
+        RetreatCooldownDays = RetreatCooldownDays,
+        RetreatLevelLoss = RetreatLevelLoss,
+        ScoreCheckIntervalDays = ScoreCheckIntervalDays,
+        CapitalLeadRequired = CapitalLeadRequired,
+        DoomsdayClockDays = DoomsdayClockDays,
+        AttackerPriorityDays = AttackerPriorityDays,
+        NoMansLandRecoveryDays = NoMansLandRecoveryDays,
+        NoMansLandCleanupActions = NoMansLandCleanupActions,
+        CaptureHoldDays = CaptureHoldDays,
+        CapturedFortificationCoverFactor = CapturedFortificationCoverFactor,
+    };
 }

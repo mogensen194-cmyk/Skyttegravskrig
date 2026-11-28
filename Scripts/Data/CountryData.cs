@@ -1,3 +1,5 @@
+using System.Linq;
+using DetNyeLand.Definitions;
 using Godot;
 
 namespace DetNyeLand.Data;
@@ -15,4 +17,6 @@ public partial class CountryData : Resource
     [Export] public Godot.Collections.Array<RegionData> Regions { get; private set; } = new();
 
     public int RegionCount => Regions.Count;
+
+    public CountryDefinition ToDefinition() => new(Id, DisplayName, Regions.Select(r => r.Id).ToList());
 }

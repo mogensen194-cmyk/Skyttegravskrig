@@ -1,4 +1,5 @@
 using DetNyeLand.Core;
+using DetNyeLand.Definitions;
 using Godot;
 
 namespace DetNyeLand.Data;
@@ -45,4 +46,7 @@ public partial class FortificationData : Resource
     [ExportGroup("Kamp")]
     [Export(PropertyHint.Range, "0,1,0.05")]
     public float Cover { get; private set; }
+
+    public FortificationDefinition ToDefinition()
+        => new(Kind, Level, DisplayName, RequiresManning, IncludesBarbedWire, BuildAction, ActionCost, BuildDays, CoinCost, Cover);
 }

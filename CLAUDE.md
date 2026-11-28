@@ -24,12 +24,12 @@ Turbaseret kampagnekort (War of the Ring-stil) + RTS-slag (Company of Heroes-sti
 ## Arkitektur
 - **Alle tal og regler ligger i Godot Resources** (`.tres`-filer i `Data/`). Ingen hardcodede stats. Globale tal ligger i `GameRules`.
 - **Spillogik adskilt fra visning.** Kampagne- og kamplogik ligger i et rent C#-projekt (`Logic/`), der ikke bruger Godot. Det kan køre uden noder, UI og grafik, så det kan simuleres og testes med `dotnet test`.
-- Godot-delen (`Scripts/`) viser spillet, læser input og sender kommandoer til logikken. Resources oversættes til almindelige C#-klasser, før logikken bruger dem.
+- Godot-delen (`Scripts/`) viser spillet, læser input og sender kommandoer til logikken. Resources oversættes til almindelige C#-klasser i `Logic/Definitions` med `ToDefinition()`, før logikken bruger dem. `DefinitionChecks` tjekker dataene mod reglerne.
 - **Resources må ikke pege på hinanden i ring.** Godot kan ikke gemme det (testet: referencen bliver `null`). Derfor ligger veje mellem regioner i `MapData` som `RegionLink` (én gang pr. vej), ikke som naboer i hver region.
 - **Alle spillerhandlinger er kommandoer** (fx `MoveCommand`, `BuildCommand`, `ManCommand`) i en kommandokø. De kan gemmes, afspilles og senere sendes fra en anden spiller.
 - **Gemmefiler** skal indeholde kampagnens tilstand som almindelige C#-klasser (ikke Resources).
 - Kort og slag er to adskilte scener. `BattleSetup` går ind, `BattleResult` kommer ud.
-- Namespaces følger mapperne: `DetNyeLand.Campaign`, `.Battle`, `.AI`, `.Core` i `Logic/` og `DetNyeLand.Data`, `.View`, `.UI` i `Scripts/`.
+- Namespaces følger mapperne: `DetNyeLand.Definitions`, `.Campaign`, `.Battle`, `.AI`, `.Core` i `Logic/` og `DetNyeLand.Data`, `.View`, `.UI` i `Scripts/` (`Bootstrap` ligger i `DetNyeLand`).
 - Enums til typer. Ingen magiske tal og strenge.
 - Nye enum-værdier tilføjes altid til sidst. De gemmes som tal i `.tres`-filerne, så en ny rækkefølge ødelægger data.
 - `[Export]` på properties med `private set`, ikke offentlige felter: `[Export] public int ActionsPerDay { get; private set; } = 3;`
@@ -45,12 +45,14 @@ Data/          (.tres-filer med regler og testdata)
   GameRules.tres
   TestGame.tres  (GameData: samler alle data til et testspil)
   Terrain/  Units/  Fortifications/  Maps/
-Scenes/        (Bootstrap, Campaign, Battle, Sandbox)
+Scenes/        (Bootstrap er første scene; senere Campaign, Battle, Sandbox)
 Scripts/       (Godot-delen)
-  Data/        (Resource-klasser)
+  Bootstrap.cs (indlæser og tjekker data)
+  Data/        (Resource-klasser med ToDefinition())
   View/        (visning af kort og slag, kamera, ordrer)
   UI/
 Logic/         (rent C#-projekt uden Godot)
+  Definitions/ (data som almindelig C# + DefinitionChecks)
   Campaign/    (kort, regioner, ture, handlinger)
   Battle/      (slaglogik og simulering)
   AI/
@@ -65,6 +67,7 @@ Docs/
 - `dotnet test Skyttegravskrig.slnx` kører testene af logikken.
 - `godot --headless --path . --import` lader Godot scanne projektet (laver `.uid`-filer til nye scripts).
 - `godot --headless --path . --build-solutions --quit` bygger, som Godot-editoren gør.
+- `godot --headless --path . -- --check` tjekker dataene i `Data/` mod reglerne (slutter med fejlkode 1 ved problemer).
 
 ## Arbejdsmetode med Claude
 - Én lille opgave ad gangen. Foreslå en kort plan før større ændringer.
@@ -78,7 +81,7 @@ Docs/
 ## Udviklingsplan
 1. (Færdig) Godot-projekt, `.gitignore`, mappestruktur, C#-projekter (Godot-delen, `Logic`, `Tests`), data-scripts
 2. (Færdig) Datastrukturer for regioner, enheder, befæstninger og regler (Resources med testdata)
-3. Kampagnekort uden grafik: regioner, ture, handlingspulje, kommandoer
+3. Kampagnekort uden grafik: regioner, ture, handlingspulje, kommandoer. Delt i 3a (færdig): data som almindelig C# med tjek; 3b: kampagnens tilstand og startopstilling; 3c: dage, ture, handlinger og kommandoer
 4. Handlinger: flyt, grav, læg mine, bemand, ryd, spejd
 5. Simpelt slagmodul uden grafik (og dermed simulering)
 6. Simpel AI til kampagnekortet

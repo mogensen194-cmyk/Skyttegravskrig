@@ -1,4 +1,5 @@
 using DetNyeLand.Core;
+using DetNyeLand.Definitions;
 using Godot;
 
 namespace DetNyeLand.Data;
@@ -17,4 +18,6 @@ public partial class TerrainData : Resource
     /// <summary>Skjul: 0 = alt kan ses, 1 = fuldt skjult.</summary>
     [Export(PropertyHint.Range, "0,1,0.05")]
     public float Concealment { get; private set; } = 0.5f;
+
+    public TerrainDefinition ToDefinition() => new(Type, DisplayName, DigSpeed, Concealment);
 }

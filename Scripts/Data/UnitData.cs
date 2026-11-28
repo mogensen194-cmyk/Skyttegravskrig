@@ -1,4 +1,6 @@
+using System.Linq;
 using DetNyeLand.Core;
+using DetNyeLand.Definitions;
 using Godot;
 
 namespace DetNyeLand.Data;
@@ -18,4 +20,6 @@ public partial class UnitData : Resource
     [Export] public Godot.Collections.Array<ActionType> Actions { get; private set; } = new();
 
     public bool CanDo(ActionType action) => Actions.Contains(action);
+
+    public UnitDefinition ToDefinition() => new(Role, DisplayName, Actions.ToHashSet());
 }

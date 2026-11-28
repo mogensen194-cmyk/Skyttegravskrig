@@ -1,3 +1,5 @@
+using System;
+using DetNyeLand.Definitions;
 using Godot;
 
 namespace DetNyeLand.Data;
@@ -24,4 +26,9 @@ public partial class RegionData : Resource
 
     [ExportGroup("Kort")]
     [Export] public Vector2 MapPosition { get; private set; }
+
+    public RegionDefinition ToDefinition(string countryId)
+        => new(Id, DisplayName, countryId,
+               Terrain?.Type ?? throw new InvalidOperationException($"Regionen '{Id}' mangler terræn."),
+               IsCapital, FortificationSlots);
 }
