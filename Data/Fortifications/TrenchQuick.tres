@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FortificationData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/FortificationData.cs" id="1_s4rq1"]
+
+[resource]
+script = ExtResource("1_s4rq1")
+DisplayName = "Hurtig skyttegrav"
+RequiresManning = true
+BuildAction = 1
+Cover = 0.3

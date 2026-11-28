@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FortificationData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/FortificationData.cs" id="1_lky66"]
+
+[resource]
+script = ExtResource("1_lky66")
+Kind = 2
+DisplayName = "Fælder"
+BuildAction = 3
+CoinCost = 1

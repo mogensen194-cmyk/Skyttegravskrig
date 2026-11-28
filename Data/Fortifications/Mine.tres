@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FortificationData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/FortificationData.cs" id="1_2bw73"]
+
+[resource]
+script = ExtResource("1_2bw73")
+Kind = 1
+DisplayName = "Minefelt"
+BuildAction = 2
+CoinCost = 1

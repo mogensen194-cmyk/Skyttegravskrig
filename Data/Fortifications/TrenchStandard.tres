@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FortificationData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/FortificationData.cs" id="1_vpync"]
+
+[resource]
+script = ExtResource("1_vpync")
+Level = 2
+DisplayName = "Skyttegrav"
+RequiresManning = true
+BuildAction = 1
+BuildDays = 3
+CoinCost = 1
+Cover = 0.5

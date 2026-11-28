@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TerrainData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/TerrainData.cs" id="1_10txu"]
+
+[resource]
+script = ExtResource("1_10txu")
+Type = 1
+DisplayName = "Skov"
+DigSpeed = 0.5
+Concealment = 0.8

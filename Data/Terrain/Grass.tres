@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TerrainData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/TerrainData.cs" id="1_jt604"]
+
+[resource]
+script = ExtResource("1_jt604")
+DisplayName = "Græs"
+DigSpeed = 1.5
+Concealment = 0.2

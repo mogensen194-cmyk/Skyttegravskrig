@@ -1,0 +1,189 @@
+[gd_resource type="Resource" script_class="MapData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/CountryData.cs" id="1_wimaa"]
+[ext_resource type="Script" path="res://Scripts/Data/RegionData.cs" id="2_n7x7m"]
+[ext_resource type="Resource" path="res://Data/Terrain/Urban.tres" id="3_xmumr"]
+[ext_resource type="Resource" path="res://Data/Terrain/Grass.tres" id="4_ae3uw"]
+[ext_resource type="Resource" path="res://Data/Terrain/Forest.tres" id="5_wl558"]
+[ext_resource type="Script" path="res://Scripts/Data/RegionLink.cs" id="6_mwhgm"]
+[ext_resource type="Script" path="res://Scripts/Data/MapData.cs" id="7_s2uxu"]
+
+[sub_resource type="Resource" id="Resource_22j68"]
+script = ExtResource("2_n7x7m")
+Id = "fr_paris"
+DisplayName = "Paris"
+Terrain = ExtResource("3_xmumr")
+IsCapital = true
+FortificationSlots = 5
+MapPosition = Vector2(220, 520)
+
+[sub_resource type="Resource" id="Resource_ye4yt"]
+script = ExtResource("2_n7x7m")
+Id = "fr_marne"
+DisplayName = "Marne"
+Terrain = ExtResource("4_ae3uw")
+MapPosition = Vector2(360, 480)
+
+[sub_resource type="Resource" id="Resource_3drun"]
+script = ExtResource("2_n7x7m")
+Id = "fr_somme"
+DisplayName = "Somme"
+Terrain = ExtResource("4_ae3uw")
+MapPosition = Vector2(240, 260)
+
+[sub_resource type="Resource" id="Resource_puw64"]
+script = ExtResource("2_n7x7m")
+Id = "fr_reims"
+DisplayName = "Reims"
+Terrain = ExtResource("3_xmumr")
+MapPosition = Vector2(440, 380)
+
+[sub_resource type="Resource" id="Resource_oxm3u"]
+script = ExtResource("2_n7x7m")
+Id = "fr_argonne"
+DisplayName = "Argonne"
+Terrain = ExtResource("5_wl558")
+MapPosition = Vector2(560, 440)
+
+[sub_resource type="Resource" id="Resource_ig203"]
+script = ExtResource("2_n7x7m")
+Id = "fr_verdun"
+DisplayName = "Verdun"
+Terrain = ExtResource("5_wl558")
+MapPosition = Vector2(680, 500)
+
+[sub_resource type="Resource" id="Resource_mf5cc"]
+script = ExtResource("1_wimaa")
+Id = "fr"
+DisplayName = "Frankrig"
+MapColor = Color(0.25, 0.4, 0.8, 1)
+Regions = Array[ExtResource("2_n7x7m")]([SubResource("Resource_22j68"), SubResource("Resource_ye4yt"), SubResource("Resource_3drun"), SubResource("Resource_puw64"), SubResource("Resource_oxm3u"), SubResource("Resource_ig203")])
+
+[sub_resource type="Resource" id="Resource_45jfh"]
+script = ExtResource("2_n7x7m")
+Id = "be_bruxelles"
+DisplayName = "Bruxelles"
+Terrain = ExtResource("3_xmumr")
+IsCapital = true
+FortificationSlots = 5
+MapPosition = Vector2(420, 80)
+
+[sub_resource type="Resource" id="Resource_vgdmd"]
+script = ExtResource("2_n7x7m")
+Id = "be_ypres"
+DisplayName = "Ypres"
+Terrain = ExtResource("4_ae3uw")
+MapPosition = Vector2(200, 100)
+
+[sub_resource type="Resource" id="Resource_6lfve"]
+script = ExtResource("2_n7x7m")
+Id = "be_ardennerne"
+DisplayName = "Ardennerne"
+Terrain = ExtResource("5_wl558")
+MapPosition = Vector2(560, 250)
+
+[sub_resource type="Resource" id="Resource_efkl7"]
+script = ExtResource("1_wimaa")
+Id = "be"
+DisplayName = "Belgien"
+MapColor = Color(0.9, 0.75, 0.2, 1)
+Regions = Array[ExtResource("2_n7x7m")]([SubResource("Resource_45jfh"), SubResource("Resource_vgdmd"), SubResource("Resource_6lfve")])
+
+[sub_resource type="Resource" id="Resource_cbod3"]
+script = ExtResource("2_n7x7m")
+Id = "lu_luxembourg"
+DisplayName = "Luxembourg"
+Terrain = ExtResource("3_xmumr")
+IsCapital = true
+FortificationSlots = 5
+MapPosition = Vector2(720, 360)
+
+[sub_resource type="Resource" id="Resource_rbu86"]
+script = ExtResource("2_n7x7m")
+Id = "lu_clervaux"
+DisplayName = "Clervaux"
+Terrain = ExtResource("5_wl558")
+MapPosition = Vector2(680, 230)
+
+[sub_resource type="Resource" id="Resource_8s6qg"]
+script = ExtResource("1_wimaa")
+Id = "lu"
+DisplayName = "Luxembourg"
+MapColor = Color(0.8, 0.3, 0.3, 1)
+Regions = Array[ExtResource("2_n7x7m")]([SubResource("Resource_cbod3"), SubResource("Resource_rbu86")])
+
+[sub_resource type="Resource" id="Resource_e65he"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_22j68")
+RegionB = SubResource("Resource_3drun")
+DistanceDays = 2
+
+[sub_resource type="Resource" id="Resource_2y7rm"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_22j68")
+RegionB = SubResource("Resource_ye4yt")
+
+[sub_resource type="Resource" id="Resource_rng6t"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_ye4yt")
+RegionB = SubResource("Resource_puw64")
+
+[sub_resource type="Resource" id="Resource_obm3x"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_3drun")
+RegionB = SubResource("Resource_puw64")
+DistanceDays = 2
+
+[sub_resource type="Resource" id="Resource_yd0kf"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_puw64")
+RegionB = SubResource("Resource_oxm3u")
+
+[sub_resource type="Resource" id="Resource_6fn5m"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_oxm3u")
+RegionB = SubResource("Resource_ig203")
+
+[sub_resource type="Resource" id="Resource_d6vwu"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_3drun")
+RegionB = SubResource("Resource_vgdmd")
+DistanceDays = 2
+
+[sub_resource type="Resource" id="Resource_n0rfh"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_vgdmd")
+RegionB = SubResource("Resource_45jfh")
+
+[sub_resource type="Resource" id="Resource_1vdqb"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_45jfh")
+RegionB = SubResource("Resource_6lfve")
+DistanceDays = 2
+
+[sub_resource type="Resource" id="Resource_jibqv"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_puw64")
+RegionB = SubResource("Resource_6lfve")
+DistanceDays = 2
+
+[sub_resource type="Resource" id="Resource_wb2fa"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_6lfve")
+RegionB = SubResource("Resource_rbu86")
+
+[sub_resource type="Resource" id="Resource_duru6"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_rbu86")
+RegionB = SubResource("Resource_cbod3")
+
+[sub_resource type="Resource" id="Resource_4iq5x"]
+script = ExtResource("6_mwhgm")
+RegionA = SubResource("Resource_cbod3")
+RegionB = SubResource("Resource_ig203")
+DistanceDays = 2
+
+[resource]
+script = ExtResource("7_s2uxu")
+Countries = Array[ExtResource("1_wimaa")]([SubResource("Resource_mf5cc"), SubResource("Resource_efkl7"), SubResource("Resource_8s6qg")])
+Links = Array[ExtResource("6_mwhgm")]([SubResource("Resource_e65he"), SubResource("Resource_2y7rm"), SubResource("Resource_rng6t"), SubResource("Resource_obm3x"), SubResource("Resource_yd0kf"), SubResource("Resource_6fn5m"), SubResource("Resource_d6vwu"), SubResource("Resource_n0rfh"), SubResource("Resource_1vdqb"), SubResource("Resource_jibqv"), SubResource("Resource_wb2fa"), SubResource("Resource_duru6"), SubResource("Resource_4iq5x")])

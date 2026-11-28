@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="GameData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/FortificationData.cs" id="1_0ajjw"]
+[ext_resource type="Resource" path="res://Data/Fortifications/TrenchQuick.tres" id="2_gejya"]
+[ext_resource type="Resource" path="res://Data/Fortifications/TrenchStandard.tres" id="3_ol04q"]
+[ext_resource type="Resource" path="res://Data/Fortifications/TrenchFortified.tres" id="4_i5jvo"]
+[ext_resource type="Resource" path="res://Data/Fortifications/Mine.tres" id="5_wc3mi"]
+[ext_resource type="Resource" path="res://Data/Fortifications/Trap.tres" id="6_s6dqb"]
+[ext_resource type="Resource" path="res://Data/Fortifications/FortifiedBuilding.tres" id="7_10tt6"]
+[ext_resource type="Resource" path="res://Data/Fortifications/Cannon.tres" id="8_colux"]
+[ext_resource type="Resource" path="res://Data/Maps/TestMap.tres" id="9_fds7y"]
+[ext_resource type="Resource" path="res://Data/GameRules.tres" id="10_lnuyp"]
+[ext_resource type="Script" path="res://Scripts/Data/TerrainData.cs" id="11_3qy8q"]
+[ext_resource type="Resource" path="res://Data/Terrain/Grass.tres" id="12_3sf25"]
+[ext_resource type="Resource" path="res://Data/Terrain/Forest.tres" id="13_e5bey"]
+[ext_resource type="Resource" path="res://Data/Terrain/Urban.tres" id="14_1yrjl"]
+[ext_resource type="Script" path="res://Scripts/Data/UnitData.cs" id="15_o332j"]
+[ext_resource type="Resource" path="res://Data/Units/Soldier.tres" id="16_e150m"]
+[ext_resource type="Resource" path="res://Data/Units/Engineer.tres" id="17_77wcu"]
+[ext_resource type="Resource" path="res://Data/Units/AdvancedEngineer.tres" id="18_k0oas"]
+[ext_resource type="Script" path="res://Scripts/Data/GameData.cs" id="19_5yjql"]
+
+[resource]
+script = ExtResource("19_5yjql")
+Rules = ExtResource("10_lnuyp")
+Units = Array[ExtResource("15_o332j")]([ExtResource("16_e150m"), ExtResource("17_77wcu"), ExtResource("18_k0oas")])
+Fortifications = Array[ExtResource("1_0ajjw")]([ExtResource("2_gejya"), ExtResource("3_ol04q"), ExtResource("4_i5jvo"), ExtResource("5_wc3mi"), ExtResource("6_s6dqb"), ExtResource("7_10tt6"), ExtResource("8_colux")])
+Terrains = Array[ExtResource("11_3qy8q")]([ExtResource("12_3sf25"), ExtResource("13_e5bey"), ExtResource("14_1yrjl")])
+Map = ExtResource("9_fds7y")

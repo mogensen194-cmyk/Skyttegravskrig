@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FortificationData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/FortificationData.cs" id="1_2cjet"]
+
+[resource]
+script = ExtResource("1_2cjet")
+Kind = 5
+DisplayName = "Kanonstilling"
+RequiresManning = true
+BuildAction = 9
+ActionCost = 2
+BuildDays = 2
+CoinCost = 3
+Cover = 0.2

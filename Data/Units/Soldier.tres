@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/UnitData.cs" id="1_nsdxc"]
+
+[resource]
+script = ExtResource("1_nsdxc")
+DisplayName = "Soldater"
+Description = "Kæmper, erobrer og bemander angrebsstillinger."
+Actions = Array[int]([0, 6, 5])

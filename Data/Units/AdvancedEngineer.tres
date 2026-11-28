@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/UnitData.cs" id="1_oeu4y"]
+
+[resource]
+script = ExtResource("1_oeu4y")
+Role = 2
+DisplayName = "Avanceret ingeniør"
+Description = "Rydder miner, graver angrebsgrave, sætter kanoner op, kan se om en stilling er bemandet og rydder ingenmandsland. 100 arbejdere, kan ikke bemande."
+Actions = Array[int]([0, 7, 1, 9, 8, 10])
