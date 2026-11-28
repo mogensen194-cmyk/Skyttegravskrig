@@ -87,6 +87,7 @@ script = ExtResource("1_wimaa")
 Id = "be"
 DisplayName = "Belgien"
 MapColor = Color(0.9, 0.75, 0.2, 1)
+StartOwner = 1
 Regions = Array[ExtResource("2_n7x7m")]([SubResource("Resource_45jfh"), SubResource("Resource_vgdmd"), SubResource("Resource_6lfve")])
 
 [sub_resource type="Resource" id="Resource_cbod3"]
@@ -110,6 +111,7 @@ script = ExtResource("1_wimaa")
 Id = "lu"
 DisplayName = "Luxembourg"
 MapColor = Color(0.8, 0.3, 0.3, 1)
+StartOwner = 1
 Regions = Array[ExtResource("2_n7x7m")]([SubResource("Resource_cbod3"), SubResource("Resource_rbu86")])
 
 [sub_resource type="Resource" id="Resource_e65he"]
@@ -185,5 +187,7 @@ DistanceDays = 2
 
 [resource]
 script = ExtResource("7_s2uxu")
+PlayerStartRegionId = "fr_paris"
+EnemyStartRegionId = "be_bruxelles"
 Countries = Array[ExtResource("1_wimaa")]([SubResource("Resource_mf5cc"), SubResource("Resource_efkl7"), SubResource("Resource_8s6qg")])
 Links = Array[ExtResource("6_mwhgm")]([SubResource("Resource_e65he"), SubResource("Resource_2y7rm"), SubResource("Resource_rng6t"), SubResource("Resource_obm3x"), SubResource("Resource_yd0kf"), SubResource("Resource_6fn5m"), SubResource("Resource_d6vwu"), SubResource("Resource_n0rfh"), SubResource("Resource_1vdqb"), SubResource("Resource_jibqv"), SubResource("Resource_wb2fa"), SubResource("Resource_duru6"), SubResource("Resource_4iq5x")])

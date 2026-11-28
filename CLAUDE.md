@@ -30,6 +30,7 @@ Turbaseret kampagnekort (War of the Ring-stil) + RTS-slag (Company of Heroes-sti
 - **Gemmefiler** skal indeholde kampagnens tilstand som almindelige C#-klasser (ikke Resources).
 - Kort og slag er to adskilte scener. `BattleSetup` går ind, `BattleResult` kommer ud.
 - Namespaces følger mapperne: `DetNyeLand.Definitions`, `.Campaign`, `.Battle`, `.AI`, `.Core` i `Logic/` og `DetNyeLand.Data`, `.View`, `.UI` i `Scripts/` (`Bootstrap` ligger i `DetNyeLand`).
+- Godot har sin egen `Side` (Left, Top ...). I Godot-delen betyder `Side` altid spillets sider via et globalt alias i `Scripts/GlobalUsings.cs`. Skriv `Godot.Side`, hvis du mener Godots.
 - Enums til typer. Ingen magiske tal og strenge.
 - Nye enum-værdier tilføjes altid til sidst. De gemmes som tal i `.tres`-filerne, så en ny rækkefølge ødelægger data.
 - `[Export]` på properties med `private set`, ikke offentlige felter: `[Export] public int ActionsPerDay { get; private set; } = 3;`
@@ -53,7 +54,7 @@ Scripts/       (Godot-delen)
   UI/
 Logic/         (rent C#-projekt uden Godot)
   Definitions/ (data som almindelig C# + DefinitionChecks)
-  Campaign/    (kort, regioner, ture, handlinger)
+  Campaign/    (tilstand, startopstilling, udbetaling, bemandingspuljer; senere ture og handlinger)
   Battle/      (slaglogik og simulering)
   AI/
   Core/        (fælles typer som enums, kommandoer, gem/indlæs, events)
@@ -67,7 +68,8 @@ Docs/
 - `dotnet test Skyttegravskrig.slnx` kører testene af logikken.
 - `godot --headless --path . --import` lader Godot scanne projektet (laver `.uid`-filer til nye scripts).
 - `godot --headless --path . --build-solutions --quit` bygger, som Godot-editoren gør.
-- `godot --headless --path . -- --check` tjekker dataene i `Data/` mod reglerne (slutter med fejlkode 1 ved problemer).
+- `godot --headless --path . -- --check` tjekker dataene i `Data/` mod reglerne og viser starten (slutter med fejlkode 1 ved problemer).
+- Byg uden fejl før `--check`. Fejler bygningen, kører Godot den gamle kode, og tjekket siger måske "OK" alligevel.
 
 ## Arbejdsmetode med Claude
 - Én lille opgave ad gangen. Foreslå en kort plan før større ændringer.
@@ -81,7 +83,7 @@ Docs/
 ## Udviklingsplan
 1. (Færdig) Godot-projekt, `.gitignore`, mappestruktur, C#-projekter (Godot-delen, `Logic`, `Tests`), data-scripts
 2. (Færdig) Datastrukturer for regioner, enheder, befæstninger og regler (Resources med testdata)
-3. Kampagnekort uden grafik: regioner, ture, handlingspulje, kommandoer. Delt i 3a (færdig): data som almindelig C# med tjek; 3b: kampagnens tilstand og startopstilling; 3c: dage, ture, handlinger og kommandoer
+3. Kampagnekort uden grafik: regioner, ture, handlingspulje, kommandoer. Delt i 3a (færdig): data som almindelig C# med tjek; 3b (færdig): kampagnens tilstand, startopstilling og gemmefil; 3c: dage, ture, handlinger og kommandoer
 4. Handlinger: flyt, grav, læg mine, bemand, ryd, spejd
 5. Simpelt slagmodul uden grafik (og dermed simulering)
 6. Simpel AI til kampagnekortet
