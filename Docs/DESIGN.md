@@ -97,15 +97,16 @@ Dag: vælg 3-4 handlinger
 - **Tab af hær:** enheden **trækker sig tilbage**, mister niveau og kan ikke angribe igen i **7 dage**. (Antagelse: enheder dør ikke permanent.)
 - **Slaglængde:** **30 minutter (= 30 dage)**. Når tiden er gået, **vinder forsvaret**. Angriberen skal bryde igennem inden da. Stærkt forsvar kan altså holde ud, medmindre angriberen spiller godt og har bygget et godt angreb op.
 - **Ingenmandsland:** genopstår efter **2 uger**. Angriberen har første ret de første 7 dage.
-- **Materialer:** befæstninger koster mønter fra landets pulje (ud over handlinger og dage).
+- **Materialer:** befæstninger koster mønter (ud over handlinger og dage).
 - **Pigtråd:** bygges ikke for sig selv, men følger med den befæstede skyttegrav.
 - **Oprydning af ingenmandsland:** kan udføres af ingeniøren og den avancerede ingeniør.
 - **Avanceret ingeniør:** laver kun sine egne opgaver (rydde miner, grave angrebsgrave, sætte kanoner op, spejde) plus oprydning, ikke ingeniørens.
+- **Indkomst:** hver ejet region giver 1 mønt hver 60. dag. Første udbetaling er ved start (dag 1), derefter dag 61, 121 osv.
+- **Pung:** mønterne fra alle dine regioner går i én fælles pung, som kan bruges på alt.
+- **Bemanding:** hver ejet region giver 1 bemanding (5 mand) til landets pulje. Du placerer selv landets bemandinger i landets regioner, fx 4 ved fronten og 1 i to rolige regioner.
 
 ## 15. Åbne spørgsmål
 - Hvad kan man opgradere, og hvad koster det (enhedens niveauer og forsvaret)?
-- Er bemandingspuljen en pulje for landet, der kan fordeles mellem regionerne, eller står der 1 fast i hver region? Hvordan placeres den?
-- Hvor ofte udbetales mønterne (antaget: hver dag)?
 - Hvad sker der, hvis alle tre enheder er trukket tilbage samtidig?
 
 ## 16. Strategisk sten-saks-papir

@@ -23,14 +23,18 @@ public partial class GameRules : Resource
     [Export(PropertyHint.Range, "1,1000,1,or_greater,suffix:mand")]
     public int EngineerUnitSize { get; private set; } = 100;
 
-    /// <summary>Mønter pr. ejet region.</summary>
+    /// <summary>Mønter pr. ejet region pr. udbetaling. De går i én fælles pung.</summary>
     [ExportGroup("Økonomi og bemanding")]
     [Export(PropertyHint.Range, "0,10,1,or_greater")]
     public int CoinsPerRegion { get; private set; } = 1;
 
-    /// <summary>Dage mellem udbetalinger (antagelse: hver dag).</summary>
-    [Export(PropertyHint.Range, "1,30,1,or_greater,suffix:dage")]
-    public int IncomeIntervalDays { get; private set; } = 1;
+    /// <summary>Dage mellem udbetalinger (besluttet: hver 60. dag).</summary>
+    [Export(PropertyHint.Range, "1,365,1,or_greater,suffix:dage")]
+    public int IncomeIntervalDays { get; private set; } = 60;
+
+    /// <summary>Dagen for første udbetaling (besluttet: 1 = ved start). Derefter hver IncomeIntervalDays dag.</summary>
+    [Export(PropertyHint.Range, "1,365,1,or_greater")]
+    public int FirstIncomeDay { get; private set; } = 1;
 
     /// <summary>Bemandinger (grupper) pr. ejet region i et land.</summary>
     [Export(PropertyHint.Range, "0,10,1,or_greater")]

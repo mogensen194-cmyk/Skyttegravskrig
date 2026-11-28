@@ -14,7 +14,7 @@ Turbaseret kampagnekort (War of the Ring-stil) + RTS-slag (Company of Heroes-sti
 - Kampagnen er turbaseret: 1 tur = 1 dag, 3-4 handlinger pr. dag.
 - Tre startenheder: Soldater, Ingeniør, Avanceret ingeniør.
 - Forsvar bemandes af befolkningen. Angreb bemandes af soldater.
-- Regioner er grupperet i lande. Hver ejet region giver 1 mønt og 1 bemanding (5 mand) til landets pulje. Regler ligger i `Campaign/CountryRules`.
+- Regioner er grupperet i lande. Hver ejet region giver 1 bemanding (5 mand) til landets pulje og 1 mønt til din fælles pung hver 60. dag (første gang ved start). Regler ligger i `Campaign/CountryRules`.
 - Soldater og ingeniører er hver 100 mand/arbejdere (brikker på kortet). Ingeniører bemander ikke.
 - Miner/fælder/pigtråd er passive. Skyttegrave/kanoner/befæstede huse kræver bemanding.
 - Bluff: bemanding er skjult for fjenden, indtil han går ind eller spejder.

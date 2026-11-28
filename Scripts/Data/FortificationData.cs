@@ -37,7 +37,7 @@ public partial class FortificationData : Resource
     [Export(PropertyHint.Range, "0,30,1,or_greater,suffix:dage")]
     public int BuildDays { get; private set; } = 1;
 
-    /// <summary>Materialer, betalt med landets mønter.</summary>
+    /// <summary>Materialer, betalt med mønter fra din pung.</summary>
     [Export(PropertyHint.Range, "0,10,1,or_greater,suffix:mønter")]
     public int CoinCost { get; private set; }
 
