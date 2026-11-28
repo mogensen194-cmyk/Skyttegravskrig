@@ -97,6 +97,10 @@ Dag: vælg 3-4 handlinger
 - **Tab af hær:** enheden **trækker sig tilbage**, mister niveau og kan ikke angribe igen i **7 dage**. (Antagelse: enheder dør ikke permanent.)
 - **Slaglængde:** **30 minutter (= 30 dage)**. Når tiden er gået, **vinder forsvaret**. Angriberen skal bryde igennem inden da. Stærkt forsvar kan altså holde ud, medmindre angriberen spiller godt og har bygget et godt angreb op.
 - **Ingenmandsland:** genopstår efter **2 uger**. Angriberen har første ret de første 7 dage.
+- **Materialer:** befæstninger koster mønter fra landets pulje (ud over handlinger og dage).
+- **Pigtråd:** bygges ikke for sig selv, men følger med den befæstede skyttegrav.
+- **Oprydning af ingenmandsland:** kan udføres af ingeniøren og den avancerede ingeniør.
+- **Avanceret ingeniør:** laver kun sine egne opgaver (rydde miner, grave angrebsgrave, sætte kanoner op, spejde) plus oprydning, ikke ingeniørens.
 
 ## 15. Åbne spørgsmål
 - Hvad kan man opgradere, og hvad koster det (enhedens niveauer og forsvaret)?

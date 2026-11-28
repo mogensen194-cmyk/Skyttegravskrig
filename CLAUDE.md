@@ -33,6 +33,7 @@ Turbaseret kampagnekort (War of the Ring-stil) + RTS-slag (Company of Heroes-sti
 - Enums til typer. Ingen magiske tal og strenge.
 - Nye enum-værdier tilføjes altid til sidst. De gemmes som tal i `.tres`-filerne, så en ny rækkefølge ødelægger data.
 - `[Export]` på properties med `private set`, ikke offentlige felter: `[Export] public int ActionsPerDay { get; private set; } = 3;`
+- Godot gemmer kun værdier, der er forskellige fra standardværdien i koden. Ændrer man en standardværdi i koden, ændrer alle `.tres`-filer, der bruger den, sig også. Tjek dem først.
 - Kodenavne på engelsk.
 
 ## Mappestruktur
@@ -41,6 +42,9 @@ project.godot              (Godot-projektet)
 Skyttegravskrig.csproj     (Godot-delens C#)
 Skyttegravskrig.slnx       (samler alle C#-projekter)
 Data/          (.tres-filer med regler og testdata)
+  GameRules.tres
+  TestGame.tres  (GameData: samler alle data til et testspil)
+  Terrain/  Units/  Fortifications/  Maps/
 Scenes/        (Bootstrap, Campaign, Battle, Sandbox)
 Scripts/       (Godot-delen)
   Data/        (Resource-klasser)
@@ -73,7 +77,7 @@ Docs/
 
 ## Udviklingsplan
 1. (Færdig) Godot-projekt, `.gitignore`, mappestruktur, C#-projekter (Godot-delen, `Logic`, `Tests`), data-scripts
-2. Datastrukturer for regioner, enheder, befæstninger og regler (Resources med testdata)
+2. (Færdig) Datastrukturer for regioner, enheder, befæstninger og regler (Resources med testdata)
 3. Kampagnekort uden grafik: regioner, ture, handlingspulje, kommandoer
 4. Handlinger: flyt, grav, læg mine, bemand, ryd, spejd
 5. Simpelt slagmodul uden grafik (og dermed simulering)
